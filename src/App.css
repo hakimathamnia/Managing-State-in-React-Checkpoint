@@ -1,0 +1,464 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+  background: #eef2f7;
+  color: #1f2937;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Visible focus for keyboard users */
+:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* Header */
+.header {
+  background: #1e3a5f;
+  color: #ffffff;
+  text-align: center;
+  padding: 36px 20px 32px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 2.2rem;
+}
+
+.header h1 span {
+  color: #5eead4;
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: #cbd5e1;
+}
+
+.progress {
+  width: 260px;
+  max-width: 100%;
+  height: 10px;
+  margin-top: 14px;
+  appearance: none;
+  border: none;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #3b5878;
+}
+
+/* Chrome, Edge and Safari */
+.progress::-webkit-progress-bar {
+  background: #3b5878;
+}
+
+.progress::-webkit-progress-value {
+  background: #2dd4bf;
+  transition: width 0.3s;
+}
+
+/* Firefox */
+.progress::-moz-progress-bar {
+  background: #2dd4bf;
+}
+
+/* Layout: form on the left, list on the right */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 2px 10px rgba(30, 58, 95, 0.08);
+}
+
+.card h2 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+}
+
+.footer {
+  text-align: center;
+  padding: 10px 20px 28px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+/* Form */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-width: 0;
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.field-row .field {
+  min-width: 160px;
+}
+
+.field label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field .invalid {
+  border-color: #dc2626;
+  background: #fef2f2;
+}
+
+.field-error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 0.85rem;
+}
+
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary {
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: #115e59;
+}
+
+.btn-secondary {
+  background: #e2e8f0;
+  color: #1f2937;
+}
+
+.btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+}
+
+.btn-small {
+  padding: 7px 12px;
+  font-size: 0.85rem;
+}
+
+/* Filter and sort */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  border: 1px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 7px 14px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  border-color: #1e3a5f;
+}
+
+.filter-btn.selected {
+  background: #1e3a5f;
+  border-color: #1e3a5f;
+  color: #ffffff;
+}
+
+.sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.sort select {
+  padding: 7px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+/* List of tasks */
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty {
+  margin: 0;
+  padding: 40px 20px;
+  text-align: center;
+  color: #64748b;
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: #ffffff;
+  border-radius: 12px;
+  border-left: 6px solid #cbd5e1;
+  box-shadow: 0 2px 10px rgba(30, 58, 95, 0.08);
+}
+
+/* Active tasks: the color of the border depends on the priority */
+.task.active.priority-high {
+  border-left-color: #dc2626;
+}
+
+.task.active.priority-medium {
+  border-left-color: #f59e0b;
+}
+
+.task.active.priority-low {
+  border-left-color: #3b82f6;
+}
+
+/* Completed tasks: green, and the text is crossed out */
+.task.completed {
+  background: #ecfdf5;
+  border-left-color: #10b981;
+  box-shadow: none;
+}
+
+.task.completed .task-name,
+.task.completed .task-description {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.task.editing {
+  border-left-color: #0f766e;
+  padding: 20px;
+}
+
+.task-check {
+  width: 22px;
+  height: 22px;
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  accent-color: #10b981;
+  cursor: pointer;
+}
+
+/* The content is a button, but it must look like normal text */
+.task-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.task-content:hover .task-name {
+  color: #0f766e;
+}
+
+.task-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.task-description {
+  color: #475569;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.task-infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.task-buttons {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Badges */
+.badge {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.badge-high {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge-medium {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.badge-low {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.badge-date {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.badge-overdue {
+  background: #991b1b;
+  color: #ffffff;
+}
+
+.badge-done {
+  background: #047857;
+  color: #ffffff;
+}
+
+/* Delete confirmation */
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.dialog {
+  width: 100%;
+  max-width: 420px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.dialog h2 {
+  margin: 0 0 8px;
+}
+
+.dialog p {
+  margin: 0 0 20px;
+  color: #475569;
+  overflow-wrap: anywhere;
+}
+
+.dialog .form-buttons {
+  justify-content: flex-end;
+}
+
+/* Tablet and mobile */
+@media (max-width: 850px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .task:not(.editing) {
+    flex-wrap: wrap;
+  }
+
+  .task-content {
+    flex-basis: calc(100% - 40px);
+  }
+
+  .task-buttons {
+    margin-left: 34px;
+  }
+}
